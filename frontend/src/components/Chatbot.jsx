@@ -86,7 +86,7 @@ const Chatbot = () => {
             setAnalysisData(data);
 
             setMessages(prev => [...prev, {
-                text: JSON.stringify(data, null, 2),
+                text: 'CBC analysis completed successfully. The detailed report is shown below in a normal readable format.',
                 isBot: true
             }]);
         } catch (error) {
