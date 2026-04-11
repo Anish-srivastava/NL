@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import VideoRoom from '../components/Videoroom';
+import VideoRoom from '../components/VideoRoom';
 
 const VideoConference = () => {
   const [roomCode, setRoomCode] = useState('');

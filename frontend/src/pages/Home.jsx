@@ -155,11 +155,13 @@ const Home = () => {
               transition={{ delay: index * 0.1 }}
               className="text-center"
             >
-              <img
-                src={member.image}
-                alt={member.name}
-                className="w-48 h-48 rounded-full mx-auto mb-4 object-cover"
-              />
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="w-48 h-48 rounded-full mx-auto mb-4 object-cover"
+                />
+              ) : null}
               <h3 className="font-semibold text-lg">{member.name}</h3>
               <p className="text-gray-600">{member.role}</p>
             </motion.div>
