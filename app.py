@@ -158,13 +158,13 @@ def get_completion_0(data , prompt):
 
 
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": ["http://localhost:5173", "http://localhost:5175"]}})
+CORS(app, resources={r"/*": {"origins": ["http://localhost:5173", "http://localhost:5174", "http://localhost:5175"]}})
 
 
 @app.after_request
 def add_cors_headers(response):
     origin = request.headers.get("Origin")
-    allowed_origins = {"http://localhost:5173", "http://localhost:5175"}
+    allowed_origins = {"http://localhost:5173", "http://localhost:5174", "http://localhost:5175"}
 
     if origin in allowed_origins:
         response.headers["Access-Control-Allow-Origin"] = origin

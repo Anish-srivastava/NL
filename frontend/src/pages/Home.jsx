@@ -30,16 +30,26 @@ const Home = () => {
   ];
 
   const teamMembers = [
-    { name: "Parth Kedari", role: "Team Lead/Chatbot", image: "" },
-    { name: "Rachit Nimje", role: "Website Full Stack", image: "" },
-    { name: "Vallabh", role: "Website Full Stack", image: "" },
-    { name: "Om Shintre", role: "WebRTC Backend", image: "" },
-    { name: "Om Bhavsar", role: "WebRTC Backend", image: "" },
-    { name: "Raj", role: "Website Backend", image: "" },
-    { name: "Shaunak", role: "Chatbot Backend", image: "" }
+    { name: "Parth Kedari", role: "Team Lead/Chatbot", image: null },
+    { name: "Rachit Nimje", role: "Website Full Stack", image: null },
+    { name: "Vallabh", role: "Website Full Stack", image: null },
+    { name: "Om Shintre", role: "WebRTC Backend", image: null },
+    { name: "Om Bhavsar", role: "WebRTC Backend", image: null },
+    { name: "Raj", role: "Website Backend", image: null },
+    { name: "Shaunak", role: "Chatbot Backend", image: null }
   ];
 
   const images = ["/home1.jpg", "/home2.jpg", "/home3.jpg"];
+
+  const getInitials = (name) => {
+    return name
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0])
+      .join('')
+      .toUpperCase();
+  };
 
   return (
     <div className="min-h-screen">
@@ -155,11 +165,17 @@ const Home = () => {
               transition={{ delay: index * 0.1 }}
               className="text-center"
             >
-              <img
-                src={member.image}
-                alt={member.name}
-                className="w-48 h-48 rounded-full mx-auto mb-4 object-cover"
-              />
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="w-48 h-48 rounded-full mx-auto mb-4 object-cover"
+                />
+              ) : (
+                <div className="w-48 h-48 rounded-full mx-auto mb-4 bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center text-4xl font-bold text-red-700">
+                  {getInitials(member.name)}
+                </div>
+              )}
               <h3 className="font-semibold text-lg">{member.name}</h3>
               <p className="text-gray-600">{member.role}</p>
             </motion.div>
